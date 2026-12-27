@@ -36,6 +36,11 @@ func handleRequest(ctx context.Context, event events.APIGatewayProxyRequest) (ev
 
 	ip, host := utils.GetIpFromHeaders(event.Headers), utils.GetHostFromHeaders(event.Headers)
 
+	// ddclient sends the domain to update as "hostname"
+	if hostname := event.QueryStringParameters["hostname"]; hostname != "" {
+		host = hostname
+	}
+
 	if ip == "" || host == "" {
 		fmt.Println("Error: ", "ip or host not found")
 		err = fmt.Errorf("ip or host not found")
