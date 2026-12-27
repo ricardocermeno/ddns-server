@@ -13,13 +13,14 @@ func UpdateIp(host string, ip string) error {
 		}
 	}
 
-	err := store.DnsRecordUpdate(host, ip)
+	// Route 53 goes first: if it fails, nothing is saved and the next call retries
+	err := dns.UpdateRecordSet(host, ip)
 
 	if err != nil {
 		return err
 	}
 
-	err = dns.UpdateRecordSet(host, ip)
+	err = store.DnsRecordUpdate(host, ip)
 
 	if err != nil {
 		return err

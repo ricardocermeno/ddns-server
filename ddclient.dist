@@ -1,9 +1,10 @@
 protocol=dyndns2
 use=web
 web=https://api.ipify.org
-server=qir8yu5u00.execute-api.us-east-1.amazonaws.com
+server=abcde12345.execute-api.us-east-1.amazonaws.com
 script=/Stage/refresh-ip
+# login and password must match DDNS_USER and DDNS_PASSWORD
 login=some_user
-password='ignored'
+password='change-me'
 ssl=yes
-homelab.infinitysoft.tech
+home.example.com

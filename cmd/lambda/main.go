@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"ddns-rcermeno/internal/service/auth"
 	"ddns-rcermeno/internal/service/ddns"
 	"ddns-rcermeno/pkg/utils"
 
@@ -25,6 +26,11 @@ func buildResponse(httpCode int, body string) events.APIGatewayProxyResponse {
 func handleRequest(ctx context.Context, event events.APIGatewayProxyRequest) (events.APIGatewayProxyResponse, error) {
 
 	fmt.Println("___Init___")
+
+	if !auth.IsAuthorized(utils.GetAuthorizationFromHeaders(event.Headers)) {
+		fmt.Println("Error: ", "bad credentials")
+		return buildResponse(http.StatusUnauthorized, "badauth"), nil
+	}
 
 	var err error
 

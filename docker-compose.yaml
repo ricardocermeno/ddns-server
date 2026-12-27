@@ -34,3 +34,5 @@ services:
       - _LAMBDA_SERVER_PORT=8081 ## -> port for the lambda as server
       - LAMBDA_DEST_PORT=localhost:8081 ## -> lambda server port map to proxy
       - HOSTED_ZONE_ID=${HOSTED_ZONE_ID}
+      - DDNS_USER=${DDNS_USER}
+      - DDNS_PASSWORD=${DDNS_PASSWORD}

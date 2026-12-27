@@ -47,7 +47,7 @@ package p: ## Generate AWS SAM package
 
 deploy d: stage ?= dev
 deploy d: ## Deploy stack of AWS SAM package in specific stage
-	make sam command="deploy --stack-name $(stage)-$(stack-name) --parameter-overrides Stage=$(stage) StackName=$(stack-name) HostedZoneId=${HOSTED_ZONE_ID}"
+	@make sam command="deploy --stack-name $(stage)-$(stack-name) --parameter-overrides Stage=$(stage) StackName=$(stack-name) HostedZoneId=${HOSTED_ZONE_ID} DdnsUser=${DDNS_USER} DdnsPassword=${DDNS_PASSWORD}"
 
 deploy.dev:
 	@make deploy
@@ -81,7 +81,7 @@ serve: up ## Run api gateway locally for test/debug
 reload r: stop up ## Stop and start environment
 
 check.template:
-	make aws command="cloudformation validate-template --template-url https://s3.amazonaws.com/coconut-development-resources/02901b8f424e577d13f3862ab3f2b657.template"
+	make sam command="validate"
 
 plan: ## Make a change set for review before deploy
 ifeq (0, $(words $(description)))
@@ -128,11 +128,6 @@ db.create: ## Recreate database
 		--network dynamo-local \
 		-e DYNAMO_ENDPOINT=http://dynamo:8000 \
 		amazon/aws-sam-cli-emulation-image-nodejs12.x bash -c "npm i && node -e 'require(\"./create-schemas\").createSchemas()'"
-
-git.push gp:
-	@git push http://gitlab.leapfactor.net/coconut_proyect/coconutapi.git
-git.pull gl:
-	@git push http://gitlab.leapfactor.net/coconut_proyect/coconutapi.git
 
 test.cv tcv:
 	@npm run test:coverage

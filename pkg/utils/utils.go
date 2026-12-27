@@ -4,13 +4,14 @@ import "strings"
 
 const FORWARDED_HEADER = "X-Forwarded-For"
 const HOST_HEADER = "Host"
+const AUTHORIZATION_HEADER = "Authorization"
 
 func GetHeaderValue(header string, headers map[string]string) string {
 
 	var result string
 
 	for key, value := range headers {
-		if key == header {
+		if strings.EqualFold(key, header) {
 			result = strings.Split(value, ",")[0]
 			break
 		}
@@ -27,6 +28,11 @@ func GetIpFromHeaders(headers map[string]string) string {
 func GetHostFromHeaders(headers map[string]string) string {
 
 	return GetHeaderValue(HOST_HEADER, headers)
+}
+
+func GetAuthorizationFromHeaders(headers map[string]string) string {
+
+	return GetHeaderValue(AUTHORIZATION_HEADER, headers)
 }
 
 func IsDefined(value interface{}) bool {

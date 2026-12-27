@@ -21,6 +21,15 @@ Parameters:
   HostedZoneId:
     Type: String
     Description: "Route53 Hosted Zone ID"
+  DdnsUser:
+    Type: String
+    Description: "User that the DDNS client must send"
+    MinLength: 1
+  DdnsPassword:
+    Type: String
+    Description: "Password that the DDNS client must send"
+    NoEcho: true
+    MinLength: 16
 Globals:
   Function:
     Runtime: provided.al2023
@@ -42,6 +51,8 @@ Resources:
       Environment:
         Variables:
           HOSTED_ZONE_ID: !Ref HostedZoneId
+          DDNS_USER: !Ref DdnsUser
+          DDNS_PASSWORD: !Ref DdnsPassword
       Events:
         RefreshIP:
           Type: Api
